@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查看公告</title>
+</head>
+<body>
+<h1>公告列表</h1>
+<ul id="announcementList"></ul>
+
+<script>
+    fetch('/announcements')
+        .then(response => response.json())
+        .then(data => {
+            if (data.code === 1) {
+                const list = document.getElementById('announcementList');
+                data.data.forEach(announcement => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${announcement.title}: ${announcement.content}`;
+                    list.appendChild(listItem);
+                });
+            } else {
+                alert('获取公告失败');
+            }
+        })
+        .catch(error => console.error('Error:', error));
+</script>
+</body>
+</html>

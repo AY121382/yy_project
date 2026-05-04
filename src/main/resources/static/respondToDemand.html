@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>需求回应</title>
+</head>
+<body>
+<h1>需求回应</h1>
+<form id="responseForm">
+    <input type="hidden" id="demandId" name="demandId" value="1"> <!-- 示例需求ID -->
+    <input type="hidden" id="developerId" name="developerId" value="1"> <!-- 示例开发者ID -->
+    <textarea id="solutionOutline" name="solutionOutline" placeholder="解决方案概述" required></textarea><br>
+    <textarea id="testEnvironment" name="testEnvironment" placeholder="测试环境" required></textarea><br>
+    <textarea id="expectedResult" name="expectedResult" placeholder="预期结果" required></textarea><br>
+    <button type="button" onclick="respondToDemand()">提交回应</button>
+</form>
+
+<script>
+    function respondToDemand() {
+        const demandId = document.getElementById('demandId').value;
+        const developerId = document.getElementById('developerId').value;
+        const solutionOutline = document.getElementById('solutionOutline').value;
+        const testEnvironment = document.getElementById('testEnvironment').value;
+        const expectedResult = document.getElementById('expectedResult').value;
+
+        fetch('/demandResponses', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ demandId, developerId, solutionOutline, testEnvironment, expectedResult })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 1) {
+                    alert('需求回应成功');
+                    // 处理回应成功后的逻辑
+                } else {
+                    alert('需求回应失败');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+</script>
+</body>
+</html>

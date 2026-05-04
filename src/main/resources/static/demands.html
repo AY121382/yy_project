@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查看需求榜单</title>
+</head>
+<body>
+<h1>需求榜单</h1>
+<ul id="demandList"></ul>
+
+<script>
+    fetch('/demands')
+        .then(response => response.json())
+        .then(data => {
+            if (data.code === 1) {
+                const list = document.getElementById('demandList');
+                data.data.forEach(demand => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${demand.title}: ${demand.description}`;
+                    list.appendChild(listItem);
+                });
+            } else {
+                alert('获取需求榜单失败');
+            }
+        })
+        .catch(error => console.error('Error:', error));
+</script>
+</body>
+</html>
